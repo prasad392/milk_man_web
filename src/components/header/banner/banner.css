@@ -1,0 +1,29 @@
+
+.banner{
+    margin: 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.bottle_haps,.wheel{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.banner img{
+    width: 120px;
+}
+.bottle_info p, .wheel_info p{
+    width: 80%;
+    font-size: 18px;
+    color: #caf0f8;
+    padding: 0;
+    margin: 0;
+    font-weight: 600;
+}
+.bottle_info h1, .wheel_info h1{
+    color: #fff;
+    margin: 0;
+    font-weight: 600;
+}

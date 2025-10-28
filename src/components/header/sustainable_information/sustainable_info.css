@@ -1,0 +1,20 @@
+
+.sustain_rel{
+    background-color: #f7f7f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+.sustain_info,.sustain_vd{
+    width: 40%;
+}
+.sustain_vd video{
+    width: 550px;
+    border-radius: 12px;
+}
+.sustain_info p{
+    font-size: 16px;
+    text-align: justify;
+    font-weight: 600;
+}

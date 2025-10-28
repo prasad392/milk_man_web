@@ -1,0 +1,59 @@
+
+.footer_items{
+    width: 80%;
+    margin: 30px auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+.our_company{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+.our_company p{
+    margin-left: 15px;
+}
+.download_app{
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+.download_app p{
+    margin-left: 15px;
+    margin-bottom: 0px;
+}
+.social_media img{
+    width: 65px;
+    height: 60px;
+}
+.our_company p,.help_center p,.download_app p,.social_media p{
+    color: #000;
+    font-weight: 600;
+}
+.help_center p{
+    margin-left: 15px;
+}
+.foot_img img{
+    width: 80px;
+}
+.foot_img img:last-child{
+    width: 150px;
+}
+.footer_awards{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.copy_rit{
+    margin: 30px 0px;
+    margin-bottom: 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-weight: 600;
+}

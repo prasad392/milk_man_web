@@ -1,0 +1,45 @@
+
+.header_cont{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #fff;
+}
+.logo img{
+    width: 100px;
+    height: 90px;
+}
+.cart_sign{
+    display: flex;
+    gap: 20px;
+}
+.input_search{
+    border: 1px solid #000;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    justify-content: center;
+}
+.input_search input{
+    width: 400px;
+    height: 30px;
+    outline: none;
+    border: none;
+    border-radius: 8px;
+    padding: 5px;
+}
+.input_search:hover{
+    box-shadow: 0px 0px 5px rgba(0,0,0,3);
+}
+.search_icon{
+    margin-left: 10px;
+}
+.cart_page,.sign_page{
+    cursor: pointer;
+}
