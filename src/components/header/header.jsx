@@ -1,5 +1,6 @@
 import React from 'react'
 import logo from '../../assets/milk_bottle.png'
+
 import '../../components/header/header.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {faMagnifyingGlass,faCartShopping,faUser} from '@fortawesome/free-solid-svg-icons'

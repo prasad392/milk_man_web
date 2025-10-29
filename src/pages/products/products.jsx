@@ -1,16 +1,96 @@
-import React from 'react'
-import './products.css'
+import React from 'react';
+import './products.css';
+
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {faGreaterThan} from '@fortawesome/free-solid-svg-icons';
+
+import { categories_Data, main_products_items, products_categories } from '../../data/productsdata';
+import Productcard from '../../customCards/productcard';
+
 function Products() {
+    const navigate = useNavigate()
+    const handleClick =(item)=>{
+        navigate(`/products/${item.id}`)
+    }
+    
+    const { catId } = useParams();
+    const selectedCategory = products_categories.find(c => c.id === Number(catId));
+    const catData = selectedCategory && categories_Data.find(c => (c.className === selectedCategory.label))
+    
     return (
         <>
-        <div>
-            products page
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Deserunt officia, qui quisquam in magni asperiores voluptatibus unde similique amet repudiandae obcaecati at possimus consequuntur sequi accusantium perspiciatis magnam consectetur non.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum, tempora? Dolorum qui quasi pariatur consequuntur rem. Sequi veniam quam assumenda cum incidunt asperiores, rem aut saepe! Eius a delectus facilis!
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsa unde necessitatibus temporibus! Eveniet facere iste, assumenda explicabo quisquam error voluptate cumque quo tenetur nam nihil reprehenderit, ducimus exercitationem est beatae!
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum aperiam repellendus eum doloremque non hic dolores similique reiciendis optio, inventore quasi earum, minima nesciunt alias nemo? Autem iure deleniti dolore?
-        </div>
-
+            <div className="products_page">
+                <div className="category_theme">
+                    <div className="pro_header">
+                        <div>
+                            <Link to="/" style={{ color: '#3e3e3e', textDecoration: 'none', fontWeight: 600 }}>Home</Link>
+                            <FontAwesomeIcon icon={faGreaterThan} size="sm" />
+                            <Link to="/products" style={{ color: '#3e3e3e', textDecoration: 'none', fontWeight: 600 }}>Products</Link>
+                            {selectedCategory && (
+                            <>
+                                <FontAwesomeIcon icon={faGreaterThan} size="sm" />
+                                <span style={{ color: '#3e3e3e', textDecoration: 'none', fontWeight: 600 }}>{selectedCategory.label}</span>
+                            </>
+                            )}
+                        </div>
+                    </div>
+                    <div className="category">
+                        <h4>Category</h4>
+                        <div className="pro_menu">
+                            {
+                                products_categories.map((item,index)=>(
+                                    <div className="pro_menu_item" key={index}>
+                                        <img src={item.img} alt="" onClick={()=>handleClick(item)}/> 
+                                        <p>{item.label}</p>
+                                    </div>
+                                ))
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div className="main_products">
+                    <div className="header_con">
+                        {
+                            selectedCategory && catData
+                                ? <>
+                                    <h3>{catData.header}</h3>
+                                    <p>{catData.para}</p>
+                                </>
+                                : <>
+                                    <h3>Our Products</h3>
+                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur rerum provident iure quos, accusamus quo ea minima. Omnis iusto natus quasi distinctio veritatis, voluptatum praesentium debitis, vero nulla nisi impedit!</p>
+                                </>
+                        }
+                    </div>
+                    <div className="fil_recom">
+                        <div className="filter">
+                            <p>Filter</p>
+                        </div>
+                        <div className="recommend">
+                            <p>Recommended</p>
+                        </div>
+                    </div>
+                    <div className="pro_items">
+                        {
+                            selectedCategory && catData
+                                ? catData.images.map((item, index) => (
+                                    <div key={index}>
+                                        <Productcard proImg={item.img} proName={item.label} proCost={item.cost} />
+                                    </div>
+                                ))
+                                : main_products_items.map((item, index) => (
+                                    <div key={index}>
+                                        <Productcard proImg={item.img} proName={item.label} proCost={item.cost} />
+                                    </div>
+                                ))
+                        }
+                    </div>
+                                        <div className="final_pro">
+                        <h3>You've viewed 203 products</h3>
+                    </div>
+                </div>
+            </div>
         </>
     )
 }

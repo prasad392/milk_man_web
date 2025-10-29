@@ -7,12 +7,14 @@ import Suppliers from '../pages/suppliers/suppliers'
 import Help from '../pages/help/help'
 import Register from '../components/register/register'
 import Ourmission from '../components/our-mission/our-mission'
+// import CategoryList from '../pages/products/categoryList'
 
 function Approutes() {
     return (
         <Routes>
             <Route path='/' element={<Home/>}/>
             <Route path='/products' element={<Products/>}/>
+            <Route path='/products/:catId' element={<Products/>}/>
             <Route path='/how-it-works' element={<Working/>}/>
             <Route path='/suppliers' element={<Suppliers/>}/>
             <Route path='/get-help' element={<Help/>}/>
