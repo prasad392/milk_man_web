@@ -14,7 +14,7 @@ function Approutes() {
         <Routes>
             <Route path='/' element={<Home/>}/>
             <Route path='/products' element={<Products/>}/>
-            <Route path='/products/:catId' element={<Products/>}/>
+            <Route path='/products/:catLabel' element={<Products/>}/>
             <Route path='/how-it-works' element={<Working/>}/>
             <Route path='/suppliers' element={<Suppliers/>}/>
             <Route path='/get-help' element={<Help/>}/>
